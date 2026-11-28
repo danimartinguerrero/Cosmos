@@ -52,7 +52,7 @@
 % \seccion{número}{título}{subtítulo}
 % La línea termina en un pequeño «observador» rodeado de cascarones.
 \newcommand{\seccion}[3]{%
-  \par\addvspace{7mm}%
+  \par\addvspace{6mm}%
   \begin{minipage}{\linewidth}
     {\color{azul}\Large #1}\hspace{3.5mm}{\color{navy}\Large\vsc{#2}}\\[0.6mm]
     {\itshape\color{gris}#3}\\[-1.2mm]
@@ -82,7 +82,7 @@
 
 % ---------- Separador: cascarones de Olbers ----------
 \newcommand{\cascarones}{%
-  \par\vspace{4mm}\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+  \par\vspace{2.5mm}\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
     \foreach \r/\o in {2.2/.9,4.4/.65,6.6/.45,8.8/.28}
       \draw[azul,line width=.35pt,opacity=\o] (\r,0) arc (0:180:\r);
     \draw[cielo,line width=.35pt] (-13,0) -- (13,0);
@@ -287,7 +287,9 @@
 \Ld{Y aquí viene lo más bonito. Hubo una época en que el cielo sí brillaba entero. Durante sus primeros 380.000 años, el universo era un gas incandescente: mirases donde mirases, una bóveda resplandeciente.}
 \Lu{¿Y qué pasó con aquella luz?}
 \Ld{Que sigue aquí, rodeándonos ahora mismo. Pero el universo se ha expandido y, al estirarse el espacio, aquella luz se ha estirado con él hasta convertirse en microondas, a menos de tres grados sobre el cero absoluto. Es el fondo cósmico de microondas.}
-\Lu{Es lo que en una ponencia oí llamar, con mucho acierto, \cita{el naufragio de la luz}. Una luz que salió deslumbrante del principio de todo y que, tras casi catorce mil millones de años de viaje, nos llega exhausta, invisible.}
+\Lu{Hace un tiempo di una ponencia a la que llamé, precisamente, \cita{El naufragio de la luz}. Hablaba de otra luz: la del príncipe Myshkin, el protagonista de \textit{El idiota} de Dostoyevski, una bondad tan luminosa que acaba naufragando en la locura.}
+\Ld{Pues la expresión le va como anillo al dedo a esta otra luz.}
+\Lu{Totalmente. Una luz que salió deslumbrante del principio de todo y que, tras casi catorce mil millones de años de viaje, nos llega exhausta, invisible. Naufragada.}
 \Ld{Y casi todos la hemos visto sin saberlo: en torno al uno por ciento de la «nieve» de las teles antiguas, cuando no había señal, era ese eco del Big Bang.}
 \Lu{Entonces la noche no es del todo oscura. Brilla, pero en un color que nuestros ojos no ven. Y su oscuridad es un mensaje: cada noche, el cielo nos recuerda que el universo tuvo un comienzo.}
 \Ld{Camus escribió algo que encaja aquí a la perfección: \cita{«No hay sol sin sombra, y es necesario conocer la noche»}.}
@@ -325,7 +327,7 @@
 \seccion{5}{La belleza salvará el mundo}{Un vislumbre de algo oculto}
 
 \Ld{Y en ese verano invencible, creo, tiene mucho que ver la belleza. En \textit{El idiota}, a Myshkin le preguntan si es verdad que dijo que \cita{la belleza salvará el mundo}.}
-\Lu{Suena casi ingenuo, ¿verdad? Pero no habla de la belleza como adorno, sino de esa que te detiene y te saca de ti. Una puesta de sol, una canción, el gesto amable de un desconocido.}
+\Lu{Suena casi ingenuo, ¿verdad? Más aún en boca de Myshkin, al que el mundo acaba rompiendo. Pero no habla de la belleza como adorno, sino de esa que te detiene y te saca de ti. Una puesta de sol, una canción, el gesto amable de un desconocido.}
 \Ld{O una ecuación. Cox recuerda una idea de Einstein: si miras la naturaleza con mucho cuidado y sigues tirando de los hilos, con suerte y perseverancia quizá llegues a vislumbrar \cita{algo profundamente oculto}: la estructura de la realidad misma. Y se queda callado y dice: \cita{«Es precioso, ¿verdad?»}.}
 \Lu{Quizá por eso la belleza salva: porque no es de nadie y no entiende de bandos. La luz de una estrella no elige a quién iluminar; llega igual a todos los ojos que se alzan para mirarla.}
 
@@ -345,14 +347,14 @@
 \Ambos{¡\textit{Ad astra}!}
 
 % =========================== CIERRE =================================
-\vfill
+\par\vspace{6mm plus 1fill}
 \begin{center}
 \begin{tikzpicture}[x=1mm,y=1mm]
   \foreach \r/\o in {4/.9,8/.65,12/.45,16/.28}
     \draw[cielo,line width=.35pt,opacity=\o] (\r,0) arc (0:180:\r);
   \draw[cielo,line width=.3pt] (-20,0) -- (20,0);
   \fill[estrella] (0,0) circle (1.1);
-\end{tikzpicture}\\[3mm]
+\end{tikzpicture}\\[2mm]
 {\small\color{gris}Guion confeccionado por}\\[1mm]
 {\color{navy}\textbf{\vsc{Daniel Martín Guerrero}}}\\[1mm]
 {\small\color{gris}Asociación Astronómica Supernova · Salamanca, 2026}

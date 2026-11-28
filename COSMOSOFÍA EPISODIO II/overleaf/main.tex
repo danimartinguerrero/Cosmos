@@ -1,0 +1,361 @@
+% =====================================================================
+%  COSMOSOFÍA · Episodio II · El naufragio de la luz
+%  Guion de radio · Radioacción Cósmica · Asociación Supernova
+%  Confeccionado por Daniel Martín Guerrero
+%  Compilar con pdfLaTeX (Overleaf compila dos veces automáticamente,
+%  necesario para la portada).
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-nolayout]{babel}
+\usepackage{newpxtext}             % Palatino, con versalitas reales
+\usepackage{newpxmath}
+\usepackage[letterspace=110]{microtype}
+\usepackage[a4paper,top=26mm,bottom=24mm,left=22mm,right=22mm,headsep=8mm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Paleta ----------
+\definecolor{noche}{HTML}{0A1222}     % fondo de la portada
+\definecolor{navy}{HTML}{1B2F4E}
+\definecolor{azul}{HTML}{3A64A0}      % voz de L1
+\definecolor{cobre}{HTML}{A8582F}     % voz de L2
+\definecolor{cielo}{HTML}{B7C9E2}
+\definecolor{bruma}{HTML}{EEF3F9}
+\definecolor{gris}{HTML}{6B7480}
+\definecolor{tinta}{HTML}{1F2328}
+\definecolor{estrella}{HTML}{C8A45A}
+\definecolor{ascua}{HTML}{E0A15E}     % el resplandor del fondo de microondas
+
+\color{tinta}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\linespread{1.1}
+
+\newcommand{\vsc}[1]{\textls[120]{\textsc{#1}}}
+
+% ---------- Cabeceras ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\color{gris}\vsc{Cosmosofía · Episodio II}}
+\fancyhead[R]{\footnotesize\color{gris}\vsc{El naufragio de la luz}}
+\fancyfoot[C]{\small\color{azul}$\star$\enspace\thepage\enspace$\star$}
+
+% ---------- Secciones ----------
+% \seccion{número}{título}{subtítulo}
+% La línea termina en un pequeño «observador» rodeado de cascarones.
+\newcommand{\seccion}[3]{%
+  \par\addvspace{7mm}%
+  \begin{minipage}{\linewidth}
+    {\color{azul}\Large #1}\hspace{3.5mm}{\color{navy}\Large\vsc{#2}}\\[0.6mm]
+    {\itshape\color{gris}#3}\\[-1.2mm]
+    \begin{tikzpicture}
+      \draw[cielo,line width=.5pt] (0,0) -- (\linewidth-3.2mm,0);
+      \foreach \r in {1.1,2.0,2.9}
+        \draw[azul,line width=.35pt,opacity=1.25-\r/3] (\linewidth-3.2mm,0) ++(90:\r mm) arc (90:-90:\r mm);
+      \fill[estrella] (\linewidth-3.2mm,0) circle (.55mm);
+    \end{tikzpicture}
+  \end{minipage}\par\nopagebreak\vspace{3mm}}
+
+% ---------- Líneas de locución ----------
+% Cada voz tiene su color: L1 en azul, L2 en cobre. Así no hay pérdida al leer.
+% (\interlinepenalty impide que una intervención se parta entre dos páginas)
+\newcommand{\linea}[3]{%
+  \par\vspace{1.6mm}{\interlinepenalty=10000\noindent\hangindent=13mm\hangafter=1
+  \makebox[13mm][l]{\color{#1}\small\bfseries\textls[60]{#2}}#3\par}}
+\newcommand{\Lu}[1]{\linea{azul}{L1}{#1}}
+\newcommand{\Ld}[1]{\linea{cobre}{L2}{#1}}
+\newcommand{\Ambos}[1]{%
+  \par\vspace{1.6mm}\noindent\hangindent=13mm\hangafter=1
+  \makebox[13mm][l]{\scriptsize\bfseries{\color{azul}L1}\,{\color{gris}y}\,{\color{cobre}L2}}#1\par}
+
+% ---------- Citas y acotaciones ----------
+\newcommand{\cita}[1]{{\itshape\color{navy}#1}}
+\newcommand{\acot}[1]{{\small\itshape\color{gris}(#1)}}
+
+% ---------- Separador: cascarones de Olbers ----------
+\newcommand{\cascarones}{%
+  \par\vspace{4mm}\begin{center}\begin{tikzpicture}[x=1mm,y=1mm]
+    \foreach \r/\o in {2.2/.9,4.4/.65,6.6/.45,8.8/.28}
+      \draw[azul,line width=.35pt,opacity=\o] (\r,0) arc (0:180:\r);
+    \draw[cielo,line width=.35pt] (-13,0) -- (13,0);
+    \foreach \x/\y/\s in {-5.5/3.0/.30,3.1/5.2/.22,6.9/2.4/.18,-2.0/7.6/.16,-7.8/5.4/.14,8.2/6.3/.12}
+      \fill[navy] (\x,\y) circle (\s);
+    \fill[estrella] (0,0) circle (.6);
+  \end{tikzpicture}\end{center}\vspace{-1mm}}
+
+% =====================================================================
+\begin{document}
+
+% =========================== PORTADA ================================
+% Una noche oscura vista como la paradoja de Olbers: cascarones
+% concéntricos alrededor del observador; cada uno contiene más estrellas,
+% pero más débiles y más enrojecidas. El último es el resplandor
+% «naufragado» del fondo cósmico de microondas.
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1mm,y=1mm]
+  \coordinate (O) at (current page.north west);
+  \fill[noche] (current page.south west) rectangle (current page.north east);
+
+  % observador (tú) y horizonte
+  \coordinate (P) at ($(O)+(105,-252)$);
+
+  % resplandor del fondo de microondas: anillo cálido y difuso
+  \begin{scope}
+    \clip ($(P)+(-200,0)$) rectangle ($(P)+(200,200)$);
+    \foreach \k in {0,...,30}{
+      \pgfmathsetmacro{\r}{113+\k}
+      \pgfmathsetmacro{\o}{0.2*exp(-((\k-15)/7.5)^2)}
+      \draw[ascua,line width=1.05mm,opacity=\o] (P) circle (\r);
+    }
+  \end{scope}
+
+  % campo de estrellas: densidad uniforme en el plano, de modo que cada
+  % cascarón contiene más estrellas cuanto más lejos está... pero brillan
+  % menos y se enrojecen
+  \pgfmathsetseed{2026}
+  \foreach \i in {1,...,700}{
+    \pgfmathsetmacro{\rr}{7+sqrt(rnd)*106}
+    \pgfmathsetmacro{\aa}{3+rnd*174}
+    \pgfmathsetmacro{\ff}{1-(\rr-7)/106}
+    \pgfmathsetmacro{\sr}{0.12+0.62*\ff*\ff*(0.35+0.65*rnd)}
+    \pgfmathsetmacro{\so}{0.18+0.8*\ff}
+    \pgfmathtruncatemacro{\mix}{100*\ff}
+    \fill[white!\mix!ascua,opacity=\so] ($(P)+(\aa:\rr)$) circle (\sr);
+  }
+
+  % cascarones
+  \foreach \r/\o in {16/.8,40/.65,70/.5,102/.38}
+    \draw[cielo,line width=.25pt,opacity=\o,dash pattern=on .6mm off .9mm] ($(P)+(\r,0)$) arc (0:180:\r);
+
+  % la Voyager 1 en el primer cascarón, con su estela
+  \draw[estrella,line width=.3pt,dash pattern=on .4mm off .7mm] (P) .. controls ($(P)+(-2,8)$) .. ($(P)+(126:16)$);
+  \begin{scope}[shift={($(P)+(126:16)$)},rotate=35,estrella]
+    \fill (0,0) circle (.6);
+    \draw[line width=.4pt] (-1.05,.6) arc (150:30:1.2);
+    \draw[line width=.28pt] (0,0) -- (2.8,-.3) (0,0) -- (-2.0,-1.7) (0,0) -- (.4,-2.6);
+  \end{scope}
+
+  % etiquetas: mirar lejos es mirar atrás
+  \tikzset{etq/.style={inner sep=1.2pt,fill=noche,fill opacity=.8,text opacity=1,font=\scriptsize\itshape,text=cielo}}
+  \node[etq,anchor=west]  at ($(P)+(40:16)+(1.5,0)$)  {la Voyager 1 \textcolor{gris}{· hace un día}};
+  \node[etq,anchor=east]  at ($(P)+(145:40)+(-1.5,0)$) {las estrellas \textcolor{gris}{· hace años, siglos}};
+  \node[etq,anchor=west]  at ($(P)+(56:70)+(1.5,0)$)  {las galaxias \textcolor{gris}{· hace millones de años}};
+  \node[etq,anchor=south] at ($(P)+(90:102)+(0,1)$)  {las primeras galaxias \textcolor{gris}{· hace miles de millones de años}};
+  \node[etq,anchor=center,fill opacity=0,text=ascua,font=\small\itshape] at ($(P)+(90:128)$) {el naufragio de la luz \textcolor{ascua!70!cielo}{· hace 13.800 millones de años}};
+
+  % horizonte y observador
+  \fill[noche] ($(P)+(-110,-0.2)$) rectangle ($(P)+(110,-60)$);
+  \draw[cielo!60,line width=.3pt] ($(P)+(-83,0)$) -- ($(P)+(83,0)$);
+  \fill[estrella,opacity=.25] (P) circle (2.2);
+  \fill[estrella] (P) circle (1.05);
+  \node[anchor=north,font=\small\itshape,text=cielo,inner sep=0] at ($(P)+(0,-3)$) {tú, esta noche};
+
+  % cabecera
+  \node[anchor=south west,inner sep=0] at ($(O)+(22,-22)$)
+    {\color{white}\textls[250]{\textbf{SUPERNOVA}}\ {\footnotesize\color{cielo!70}· \vsc{Asociación Astronómica}}};
+  \node[anchor=south east,inner sep=0] at ($(O)+(188,-22)$)
+    {\footnotesize\color{cielo!70}\vsc{Radio Universidad de Salamanca}};
+  \draw[cielo!35,line width=.4pt] ($(O)+(22,-24.5)$) -- ($(O)+(188,-24.5)$);
+
+  % título
+  \node[anchor=north west,inner sep=0] at ($(O)+(22,-36)$)
+    {\small\color{estrella}\vsc{Cosmosofía \textbar{} Episodio II}};
+  \node[anchor=north west,inner sep=0,align=left] at ($(O)+(21,-44)$)
+    {\fontsize{46}{48}\selectfont\bfseries\color{white}El naufragio\\[1mm]\fontsize{46}{48}\selectfont\bfseries\color{white}de la luz};
+  \node[anchor=north west,inner sep=0] at ($(O)+(22,-82)$)
+    {\Large\itshape\color{cielo}¿Por qué es oscura la noche?};
+  \draw[estrella,line width=1.2pt] ($(O)+(22,-92)$) -- ($(O)+(46,-92)$);
+  \node[anchor=north west,inner sep=0] at ($(O)+(22,-95.5)$)
+    {\small\color{cielo!75}1 día-luz \ {\color{gris}·}\ un minuto \ {\color{gris}·}\ una roca \ {\color{gris}·}\ la belleza};
+
+  % metadatos
+  \draw[cielo!35,line width=.4pt] ($(O)+(22,-266)$) -- ($(O)+(188,-266)$);
+  \node[anchor=north west,inner sep=0,align=left] at ($(O)+(22,-269)$)
+    {{\scriptsize\color{estrella}\vsc{Documento}}\\[1mm]\textbf{\color{white}Guion de radio}};
+  \node[anchor=north west,inner sep=0,align=left] at ($(O)+(78,-269)$)
+    {{\scriptsize\color{estrella}\vsc{Confeccionado por}}\\[1mm]\color{white}Daniel Martín Guerrero};
+  \node[anchor=north west,inner sep=0,align=left] at ($(O)+(140,-269)$)
+    {{\scriptsize\color{estrella}\vsc{Voces}}\\[1mm]{\color{cielo}Locutor 1 (L1)}\\{\color{ascua}Locutor 2 (L2)}};
+  \node[anchor=south east,inner sep=0] at ($(O)+(188,-291)$) {\small\color{cielo!70}\vsc{Salamanca, 2026}};
+\end{tikzpicture}
+\null
+\newpage
+
+% ======================= RESUMEN E ÍNDICE ===========================
+\begin{center}
+  {\large\color{navy}\textbf{\textls[140]{COSMOSOFÍA · EPISODIO II}}}\\[1mm]
+  {\itshape\color{navy}El naufragio de la luz}\\[2mm]
+  {\small\color{gris}Guion confeccionado por Daniel Martín Guerrero}
+\end{center}
+\vspace{3mm}
+
+\begin{list}{}{\leftmargin=10mm\rightmargin=10mm}\item\small
+{\color{navy}\textbf{\vsc{Resumen.}}} La Voyager 1 acaba de alcanzar un día-luz de distancia, y desde ahí arrancamos: por qué necesitamos alejarnos para vernos, y por qué somos, ante todo, una especie que se pregunta. Después, una pregunta de niño que tuvo en vilo a la astronomía durante tres siglos: ¿por qué es oscura la noche? Su respuesta nos lleva al tiempo, a lo que hacemos con él y a lo que él hace con nosotros; al absurdo de Camus y a la belleza que, según Dostoyevski, salvará el mundo. Nos acompañan las reflexiones de Brian Cox, pero sobre todo queremos hablaros desde nuestra propia mirada.
+\end{list}
+
+\vspace{4mm}
+\begin{center}\color{navy}\vsc{Índice}\end{center}
+\vspace{1mm}
+
+\newcommand{\entrada}[4]{{\color{azul}#1}\hspace{3mm}{\color{navy}#2}\ {\itshape\color{gris}· #3}\hfill{\small\color{gris}#4}\par\vspace{1.2mm}}
+\begin{list}{}{\leftmargin=10mm\rightmargin=10mm}\item
+\entrada{0}{Presentación}{Apagar alguna luz}{0:30}
+\entrada{1}{Un día-luz}{Alejarnos para vernos}{2:00}
+\entrada{2}{¿Por qué es oscura la noche?}{El naufragio de la luz}{3:45}
+\entrada{3}{Un minuto}{Lo que el tiempo hace con nosotros}{2:00}
+\entrada{4}{Sísifo bajo las estrellas}{El absurdo y la rebelión}{2:15}
+\entrada{5}{La belleza salvará el mundo}{Un vislumbre de algo oculto}{1:00}
+\entrada{6}{Epílogo}{Una ventana pequeña}{0:45}
+\entrada{7}{Despedida}{¡Ad astra!}{0:15}
+\vspace{2mm}
+{\color{cielo}\rule{\linewidth}{.4pt}}\par\vspace{1mm}
+\hfill{\small\itshape\color{gris}Duración estimada: unos 12--13 minutos}
+\end{list}
+
+\vspace{6mm}
+% ---------- Chuleta para la grabación ----------
+\begin{list}{}{\leftmargin=10mm\rightmargin=10mm}\item
+\begin{tikzpicture}
+\node[fill=bruma,draw=cielo,line width=.4pt,rounded corners=1.5mm,inner sep=4mm,text width=\linewidth-8mm] {%
+  \small
+  {\color{navy}\vsc{Para tener a mano}}\par\vspace{2mm}
+  \begin{minipage}[t]{.48\linewidth}
+    {\color{azul}\bfseries\footnotesize Pronunciación}\par\vspace{.8mm}
+    \textit{Cheseaux} \textcolor{gris}{→ «Shesó»}\\
+    \textit{Olbers} \textcolor{gris}{→ «Ólbers»}\\
+    \textit{Myshkin} \textcolor{gris}{→ «Míshkin»}\\
+    \textit{Dostoyevski} \textcolor{gris}{→ «Dostoyéfski»}\\
+    \textit{Camus} \textcolor{gris}{→ «Camí»}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{.48\linewidth}
+    {\color{azul}\bfseries\footnotesize Cifras}\par\vspace{.8mm}
+    1 día-luz \textcolor{gris}{$\approx$ 25.900 millones de km}\\
+    Edad del universo \textcolor{gris}{$\approx$ 13.800 M de años}\\
+    Universo opaco \textcolor{gris}{hasta $\approx$ 380.000 años}\\
+    Fondo de microondas \textcolor{gris}{$\approx$ 2,7 K}\\
+    Voces: \textcolor{azul}{\bfseries L1} \textcolor{gris}{azul} · \textcolor{cobre}{\bfseries L2} \textcolor{gris}{cobre}
+  \end{minipage}};
+\end{tikzpicture}
+\end{list}
+\newpage
+
+% ============================ GUION =================================
+% Las citas van en cursiva dentro del propio diálogo: \cita{...}
+% Las acotaciones, entre paréntesis y en gris: \acot{...}
+\seccion{0}{Presentación}{Apagar alguna luz}
+
+\Lu{Y llegamos al último rincón del programa. Bienvenidos a una nueva Cosmosofía.}
+\Ld{La sección en la que no solo miramos al cielo, sino que nos preguntamos qué dice de nosotros. Hoy traemos un viaje, una paradoja y unas cuantas preguntas sin respuesta fácil.}
+\Lu{Así que ya conocéis el ritual: si podéis, apagad alguna luz. Porque hoy la protagonista va a ser, precisamente, la oscuridad.}
+
+\seccion{1}{Un día-luz}{Alejarnos para vernos}
+
+\Ld{Hace un momento os contábamos el viaje de las Voyager. Y hay un dato que todavía me da vueltas: la Voyager 1 está ya a un día-luz de nosotros.}
+\Lu{Si ahora mismo le mandáramos un «hola», tardaría un día entero en llegarle. Y aun así la seguimos escuchando, con un transmisor que gasta lo que la bombilla de una nevera.}
+\Ld{Hay algo muy humano en eso. Lanzamos una máquina hace casi medio siglo y, cuanto más se aleja, más nos cuenta sobre nosotros. Como si necesitáramos irnos muy lejos para empezar a entendernos.}
+\Lu{Como cuando pasas una temporada fuera y, al volver, ves tu propia calle con otros ojos. La distancia no te aleja de lo que eres: te lo enseña.}
+\Ld{Y siempre hemos sido así. Salimos de África, cruzamos océanos guiándonos por las estrellas, y este mismo año cuatro astronautas de Artemis II han partido rumbo a la Luna. Somos una especie de pioneros.}
+\Lu{Pero creo que lo que nos define no es tanto el viaje como la pregunta que nos empuja a hacerlo. El «¿qué habrá ahí?». El «¿y si…?». Antes de cada nave hubo una pregunta. Por eso preguntarse nunca es perder el tiempo: es la forma más antigua que tenemos de avanzar.}
+\Ld{Brian Cox lo dice de una forma preciosa: está convencido de que \cita{en algún lugar, ahí fuera, hay algo maravilloso esperando a ser conocido}.}
+\Lu{Pero añade algo que me encanta por lo honesto: que la cosmología es aterradora, \cita{en el sentido más verdadero de la palabra}. Asomarse a su tamaño da vértigo. Y aun así, dice, intentar comprender nuestro lugar en él merece la pena.}
+\Ld{El miedo y la maravilla vienen juntos. Quien nunca ha sentido vértigo mirando al cielo, quizá no lo ha mirado de verdad.}
+\Lu{Pues hoy os proponemos mirarlo. Empezando por una pregunta que parece de niño.}
+
+\cascarones
+\seccion{2}{¿Por qué es oscura la noche?}{El naufragio de la luz}
+
+\Ld{¿Por qué es oscura la noche?}
+\Lu{Porque se ha ido el Sol. Siguiente pregunta.}
+\Ld{\acot{riendo} Eso pensaba yo. Pero esta pregunta tuvo en jaque a la astronomía durante más de tres siglos. Imagina un universo infinito, eterno, lleno de estrellas repartidas por igual. Y divídelo en capas, como una cebolla gigante con nosotros en el centro.}
+\Lu{Vale.}
+\Ld{La luz de las capas lejanas nos llega más débil, sí. Pero cuanto más lejos está una capa, más grande es y más estrellas caben en ella. Una cosa compensa exactamente la otra: cada capa nos manda la misma luz. Y si hay infinitas capas…}
+\Lu{…el cielo entero debería brillar. Mires donde mires, la mirada acabaría tropezando con una estrella.}
+\Ld{Un cielo tan brillante como el disco del Sol, de día y de noche. Y, sin embargo, salimos a la calle y está oscuro.}
+\Lu{Es la llamada paradoja de Olbers, por el astrónomo alemán que la popularizó en 1823. Aunque, con justicia, debería llamarse de Kepler-Halley-Cheseaux-Olbers. Kepler ya la planteó en 1610, Halley en 1721 y el suizo Cheseaux en 1744. Olbers llegó el último… y se llevó la fama.}
+\Ld{Pensaron que quizá el polvo se tragaba la luz, pero no: tras absorberla durante una eternidad, brillaría como las propias estrellas. Y lo curioso es que el primero en atisbar la respuesta no fue un científico, sino un poeta: Edgar Allan Poe, en 1848. Vino a decir que, si vemos huecos oscuros, es porque el fondo está tan lejos que \cita{ningún rayo de luz procedente de él ha podido llegar todavía hasta nosotros}.}
+\Lu{Un poeta. Y tenía razón.}
+\Ld{Tenía razón. El universo tiene una edad, unos 13.800 millones de años, y la luz no es infinitamente rápida. Solo vemos la que ha tenido tiempo de llegar. Para tapizar el cielo de estrellas habría que ver más de un millón de veces más lejos de lo que el universo nos deja.}
+\Lu{O sea, que la noche es oscura porque el universo es joven. Porque tuvo un principio.}
+\Ld{Y aquí viene lo más bonito. Hubo una época en que el cielo sí brillaba entero. Durante sus primeros 380.000 años, el universo era un gas incandescente: mirases donde mirases, una bóveda resplandeciente.}
+\Lu{¿Y qué pasó con aquella luz?}
+\Ld{Que sigue aquí, rodeándonos ahora mismo. Pero el universo se ha expandido y, al estirarse el espacio, aquella luz se ha estirado con él hasta convertirse en microondas, a menos de tres grados sobre el cero absoluto. Es el fondo cósmico de microondas.}
+\Lu{Es lo que en una ponencia oí llamar, con mucho acierto, \cita{el naufragio de la luz}. Una luz que salió deslumbrante del principio de todo y que, tras casi catorce mil millones de años de viaje, nos llega exhausta, invisible.}
+\Ld{Y casi todos la hemos visto sin saberlo: en torno al uno por ciento de la «nieve» de las teles antiguas, cuando no había señal, era ese eco del Big Bang.}
+\Lu{Entonces la noche no es del todo oscura. Brilla, pero en un color que nuestros ojos no ven. Y su oscuridad es un mensaje: cada noche, el cielo nos recuerda que el universo tuvo un comienzo.}
+\Ld{Camus escribió algo que encaja aquí a la perfección: \cita{«No hay sol sin sombra, y es necesario conocer la noche»}.}
+\Lu{Y es verdad en los dos sentidos. Sin la oscuridad no veríamos las estrellas. Y sin nuestras propias noches, las de dentro, quizá tampoco sabríamos reconocer lo que brilla.}
+
+\cascarones
+\seccion{3}{Un minuto}{Lo que el tiempo hace con nosotros}
+
+\Ld{Hay algo de todo esto que me remueve. Cuando miramos lejos, miramos atrás: la luz de las estrellas que veréis esta noche salió hace años, a veces siglos.}
+\Lu{Y nosotros somos un poco así. Lo que somos hoy es luz que salió hace tiempo: decisiones, encuentros, pérdidas… Y me pregunto: ¿somos lo que hacemos con el tiempo, o lo que el tiempo hace con nosotros?}
+\Ld{Yo creo que las dos cosas. El tiempo nos moldea, como el agua a la piedra. Pero lo que hacemos con él es lo único que de verdad nos pertenece.}
+\Lu{Einstein nos enseñó que cada uno lleva su propio reloj. Y hay minutos que duran años. \acot{pausa} ¿Cuántos años hacen falta para olvidar un minuto?}
+\Ld{Dostoyevski conocía bien esa pregunta. En diciembre de 1849, con veintiocho años, lo llevaron con otros presos a una plaza de San Petersburgo para fusilarlos. Y en el último instante llegó un mensajero: la pena quedaba conmutada por trabajos forzados en Siberia.}
+\Lu{Imagina esos minutos.}
+\Ld{Nunca los olvidó. Años después los llevó a \textit{El idiota}: el príncipe Myshkin cuenta la historia de un condenado al que le quedan cinco minutos de vida. Mira el tejado dorado de una iglesia brillando al sol, y siente que esos rayos de luz van a ser muy pronto su nueva naturaleza.}
+\Lu{Otra vez la luz.}
+\Ld{Y piensa: si me devolvieran la vida, convertiría cada minuto en un siglo. No desperdiciaría ni uno. Pero lo que más me impresiona viene después: lo indultan… y Myshkin confiesa que luego no vivió así. Que perdió muchos, muchísimos minutos.}
+\Lu{Como todos. Por eso no creo que la respuesta sea vivir con angustia, contando cada segundo, sino parar de vez en cuando, como esta noche, y darnos cuenta.}
+
+\cascarones
+\seccion{4}{Sísifo bajo las estrellas}{El absurdo y la rebelión}
+
+\Ld{Aunque a veces da por pensar lo contrario. Tanta lucha, tanto esfuerzo… para una vida que se acaba un día cualquiera. Sin avisar.}
+\Lu{Albert Camus murió así, el 4 de enero de 1960, en un accidente de coche, con cuarenta y seis años. En el bolsillo llevaba un billete de tren sin usar: a última hora había decidido volver en coche con un amigo. Justo él, el filósofo del absurdo.}
+\Ld{Para Camus, el absurdo nace del choque entre nuestra necesidad de sentido y \cita{el silencio irrazonable del mundo}. Nosotros preguntamos, y el universo calla.}
+\Lu{Pero su respuesta no es la desesperación, sino la rebelión: vivir con lucidez y con pasión. Su gran imagen es Sísifo, condenado a subir una roca montaña arriba para verla caer una y otra vez. Y aun así: \cita{«La lucha por llegar a las cumbres basta para llenar un corazón humano. Hay que imaginarse a Sísifo feliz»}.}
+\Ld{Y fíjate dónde encuentra la paz el protagonista de \textit{El extranjero}: de noche, ante un cielo \cita{cargado de señales y de estrellas}, cuando por fin se abre a \cita{la tierna indiferencia del mundo}.}
+\Lu{«Tierna indiferencia». El universo no nos odia: sencillamente sigue su curso. Y hay algo liberador en eso.}
+\Ld{Brian Cox llega a un sitio parecido desde la física. Confiesa que no tiene la respuesta al sentido de todo, pero se atreve con una: somos seres pequeños y finitos, con un tiempo limitado. Y no por mala suerte, sino porque las leyes de la naturaleza nos prohíben ser inmortales.}
+\Lu{Y remata: así que aquí estamos, existiendo en esta pequeña ventana en la que podemos contemplar un universo magnífico… \cita{¿por qué íbamos a querer más?}}
+\Ld{\acot{pausa} Dostoyevski diría que hay que amar la vida más que su sentido.}
+\Lu{Y Camus tiene una frase que yo guardaría para estos días que se acortan, ahora que llega el invierno: \cita{«En lo más hondo del invierno, aprendí por fin que había en mí un verano invencible»}.}
+
+\cascarones
+\seccion{5}{La belleza salvará el mundo}{Un vislumbre de algo oculto}
+
+\Ld{Y en ese verano invencible, creo, tiene mucho que ver la belleza. En \textit{El idiota}, a Myshkin le preguntan si es verdad que dijo que \cita{la belleza salvará el mundo}.}
+\Lu{Suena casi ingenuo, ¿verdad? Pero no habla de la belleza como adorno, sino de esa que te detiene y te saca de ti. Una puesta de sol, una canción, el gesto amable de un desconocido.}
+\Ld{O una ecuación. Cox recuerda una idea de Einstein: si miras la naturaleza con mucho cuidado y sigues tirando de los hilos, con suerte y perseverancia quizá llegues a vislumbrar \cita{algo profundamente oculto}: la estructura de la realidad misma. Y se queda callado y dice: \cita{«Es precioso, ¿verdad?»}.}
+\Lu{Quizá por eso la belleza salva: porque no es de nadie y no entiende de bandos. La luz de una estrella no elige a quién iluminar; llega igual a todos los ojos que se alzan para mirarla.}
+
+\cascarones
+\seccion{6}{Epílogo}{Una ventana pequeña}
+
+\Ld{A la Voyager se le van apagando los instrumentos. Algún día, dentro de pocos años, dejará de hablarnos. Pero seguirá viajando en silencio durante millones de años, con un disco de oro lleno de nuestras voces. Como quien lleva en el bolsillo una carta que quizá nadie llegue a leer.}
+\Lu{Como aquel billete de tren de Camus. Lo que queda de nosotros no es el viaje que no llegamos a hacer, sino lo que fuimos mientras viajábamos.}
+\Ld{Esta noche, cuando salgáis, mirad la oscuridad entre las estrellas. Ya sabéis lo que es: la prueba de que el universo tuvo un principio. Y el recordatorio de que vosotros también estáis en vuestra pequeña ventana.}
+\Lu{No sabemos si estamos solos, ni qué sentido tiene todo esto. Pero estamos aquí, haciéndonos preguntas, mirando juntos. Y quizá eso ya sea suficiente.}
+
+\seccion{7}{Despedida}{¡Ad astra!}
+
+\Ld{Esto ha sido Cosmosofía. Gracias por acompañarnos en la oscuridad.}
+\Lu{Que no os falten preguntas, ni noches despejadas para buscarlas.}
+\Ld{Ni un verano invencible dentro.}
+\Ambos{¡\textit{Ad astra}!}
+
+% =========================== CIERRE =================================
+\vfill
+\begin{center}
+\begin{tikzpicture}[x=1mm,y=1mm]
+  \foreach \r/\o in {4/.9,8/.65,12/.45,16/.28}
+    \draw[cielo,line width=.35pt,opacity=\o] (\r,0) arc (0:180:\r);
+  \draw[cielo,line width=.3pt] (-20,0) -- (20,0);
+  \fill[estrella] (0,0) circle (1.1);
+\end{tikzpicture}\\[3mm]
+{\small\color{gris}Guion confeccionado por}\\[1mm]
+{\color{navy}\textbf{\vsc{Daniel Martín Guerrero}}}\\[1mm]
+{\small\color{gris}Asociación Astronómica Supernova · Salamanca, 2026}
+\end{center}
+
+\end{document}
